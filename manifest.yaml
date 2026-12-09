@@ -1,0 +1,44 @@
+version: 0.0.1
+type: plugin
+author: tidybytetools
+contact: support@tidybytetools.com
+name: tidybytetools
+label:
+  en_US: Tidy Byte Tools
+  zh_Hans: Tidy Byte Tools
+  pt_BR: Tidy Byte Tools
+  ja_JP: Tidy Byte Tools
+description:
+  en_US: "Data cleanup tools for agents: verify emails, pull tables from PDFs, turn documents into Markdown, chunk Markdown for RAG and repair broken JSON. Uses paid Tidy Byte Tools Apify Actors with your own Apify token."
+  zh_Hans: "面向智能体的数据清理工具：验证邮箱、从 PDF 提取表格、文档转 Markdown、为 RAG 切分 Markdown、修复损坏的 JSON。使用您自己的 Apify 令牌调用 Tidy Byte Tools 的付费 Apify Actors。"
+  pt_BR: "Ferramentas de limpeza de dados para agentes: verificar e-mails, extrair tabelas de PDF, converter documentos em Markdown, dividir Markdown para RAG e consertar JSON. Usa Actors pagos da Tidy Byte Tools na Apify com o seu próprio token."
+  ja_JP: "エージェント向けデータ整理ツール：メール検証、PDFの表抽出、文書のMarkdown変換、RAG用のMarkdown分割、壊れたJSONの修復。ご自身のApifyトークンでTidy Byte Toolsの有料Apify Actorを実行します。"
+icon: icon.png
+tags:
+  - productivity
+  - utilities
+resource:
+  memory: 268435456
+  permission:
+    tool:
+      enabled: true
+plugins:
+  tools:
+    - provider/tidybytetools.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: null
+created_at: 2026-12-08T19:00:00-06:00
+privacy: PRIVACY.md
+repo: https://github.com/tidybytetools/dify-plugin
+verified: false
+network:
+  domains:
+    - api.apify.com

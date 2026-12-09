@@ -1,0 +1,67 @@
+identity:
+  name: chunk_markdown
+  author: tidybytetools
+  label:
+    en_US: Chunk Markdown for RAG
+    zh_Hans: 切分 Markdown（RAG）
+    pt_BR: Dividir Markdown para RAG
+    ja_JP: RAG用にMarkdownを分割
+description:
+  human:
+    en_US: 'Split Markdown into heading-aware chunks with the heading path on each
+      chunk. Paid: $0.0001 per chunk on your Apify account.'
+    zh_Hans: 按标题切分 Markdown，每个分块带标题路径。
+    pt_BR: Divide Markdown por títulos, cada chunk com o caminho de títulos.
+    ja_JP: 見出し単位でMarkdownを分割し、各チャンクに見出しパスを付与。
+  llm: Split Markdown text into chunks by heading for retrieval (RAG). Each chunk
+    has text and heading_path.
+parameters:
+- name: markdown
+  type: string
+  required: true
+  form: llm
+  label:
+    en_US: Markdown
+    zh_Hans: Markdown
+    pt_BR: Markdown
+    ja_JP: Markdown
+  human_description:
+    en_US: Markdown text
+    zh_Hans: Markdown 文本
+    pt_BR: Texto Markdown
+    ja_JP: Markdownテキスト
+  llm_description: The Markdown text to split.
+- name: max_chars
+  type: number
+  required: false
+  form: llm
+  label:
+    en_US: Max characters per chunk
+    zh_Hans: 每块最大字符数
+    pt_BR: Máx. caracteres
+    ja_JP: 最大文字数
+  human_description:
+    en_US: Default 1500
+    zh_Hans: 默认 1500
+    pt_BR: Padrão 1500
+    ja_JP: 既定 1500
+  llm_description: Maximum characters per chunk, 200 to 8000.
+  default: 1500
+- name: max_cost_usd
+  type: number
+  required: false
+  default: 0.5
+  form: form
+  label:
+    en_US: Max cost per call (USD)
+    zh_Hans: 每次调用最高费用（美元）
+    pt_BR: Custo máximo por chamada (USD)
+    ja_JP: 1回あたりの上限費用（USD）
+  human_description:
+    en_US: Hard spending cap for this run on your Apify account (0.01 to 5).
+    zh_Hans: 本次运行在您 Apify 账户上的费用上限（0.01–5）。
+    pt_BR: Limite de gasto desta execução na sua conta Apify (0,01 a 5).
+    ja_JP: このApify実行の上限費用（0.01〜5）。
+extra:
+  python:
+    source: tools/chunk_markdown.py

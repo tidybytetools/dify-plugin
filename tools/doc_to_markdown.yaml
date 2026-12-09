@@ -1,0 +1,51 @@
+identity:
+  name: doc_to_markdown
+  author: tidybytetools
+  label:
+    en_US: Document to Markdown
+    zh_Hans: 文档转 Markdown
+    pt_BR: Documento para Markdown
+    ja_JP: 文書をMarkdownに
+description:
+  human:
+    en_US: 'Turn PDF, Word or web pages (by link) into clean Markdown with tables
+      kept. Paid: $0.003 per document (+$0.0003 per extra page) on your Apify account.'
+    zh_Hans: 将 PDF、Word 或网页（链接）转换为干净的 Markdown，保留表格。
+    pt_BR: Converte PDF, Word ou páginas web (por link) em Markdown limpo.
+    ja_JP: PDF・Word・Webページ(リンク)を表を保ったままMarkdownに変換。
+  llm: Convert documents at public https links (PDF, DOCX, HTML) into Markdown. Returns
+    one item per document with the Markdown text.
+parameters:
+- name: file_urls
+  type: string
+  required: true
+  form: llm
+  label:
+    en_US: File links
+    zh_Hans: 文件链接
+    pt_BR: Links
+    ja_JP: ファイルリンク
+  human_description:
+    en_US: One https link per line, max 20
+    zh_Hans: 每行一个 https 链接
+    pt_BR: Um link https por linha
+    ja_JP: 1行に1つのhttpsリンク
+  llm_description: Public https links to PDF, DOCX or HTML files, one per line.
+- name: max_cost_usd
+  type: number
+  required: false
+  default: 0.5
+  form: form
+  label:
+    en_US: Max cost per call (USD)
+    zh_Hans: 每次调用最高费用（美元）
+    pt_BR: Custo máximo por chamada (USD)
+    ja_JP: 1回あたりの上限費用（USD）
+  human_description:
+    en_US: Hard spending cap for this run on your Apify account (0.01 to 5).
+    zh_Hans: 本次运行在您 Apify 账户上的费用上限（0.01–5）。
+    pt_BR: Limite de gasto desta execução na sua conta Apify (0,01 a 5).
+    ja_JP: このApify実行の上限費用（0.01〜5）。
+extra:
+  python:
+    source: tools/doc_to_markdown.py

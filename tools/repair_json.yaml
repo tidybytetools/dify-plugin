@@ -1,0 +1,51 @@
+identity:
+  name: repair_json
+  author: tidybytetools
+  label:
+    en_US: Repair JSON
+    zh_Hans: 修复 JSON
+    pt_BR: Consertar JSON
+    ja_JP: JSONを修復
+description:
+  human:
+    en_US: 'Fix broken JSON from LLMs: single quotes, trailing commas, missing brackets,
+      code fences. Paid: $0.001 per document on your Apify account.'
+    zh_Hans: 修复 LLM 生成的损坏 JSON：单引号、尾逗号、缺失括号、代码块。
+    pt_BR: 'Conserta JSON quebrado de LLMs: aspas simples, vírgulas sobrando, colchetes
+      faltando.'
+    ja_JP: LLMが出した壊れたJSONを修復：シングルクォート、末尾カンマ、括弧不足など。
+  llm: Repair malformed JSON text (for example from an LLM) and return valid JSON.
+parameters:
+- name: json_text
+  type: string
+  required: true
+  form: llm
+  label:
+    en_US: Broken JSON
+    zh_Hans: 损坏的 JSON
+    pt_BR: JSON quebrado
+    ja_JP: 壊れたJSON
+  human_description:
+    en_US: The JSON text to fix
+    zh_Hans: 要修复的 JSON 文本
+    pt_BR: Texto JSON a consertar
+    ja_JP: 修復するJSONテキスト
+  llm_description: The malformed JSON text.
+- name: max_cost_usd
+  type: number
+  required: false
+  default: 0.5
+  form: form
+  label:
+    en_US: Max cost per call (USD)
+    zh_Hans: 每次调用最高费用（美元）
+    pt_BR: Custo máximo por chamada (USD)
+    ja_JP: 1回あたりの上限費用（USD）
+  human_description:
+    en_US: Hard spending cap for this run on your Apify account (0.01 to 5).
+    zh_Hans: 本次运行在您 Apify 账户上的费用上限（0.01–5）。
+    pt_BR: Limite de gasto desta execução na sua conta Apify (0,01 a 5).
+    ja_JP: このApify実行の上限費用（0.01〜5）。
+extra:
+  python:
+    source: tools/repair_json.py

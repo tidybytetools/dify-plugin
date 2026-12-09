@@ -1,0 +1,52 @@
+identity:
+  name: verify_emails
+  author: tidybytetools
+  label:
+    en_US: Verify emails
+    zh_Hans: 验证邮箱
+    pt_BR: Verificar e-mails
+    ja_JP: メールを検証
+description:
+  human:
+    en_US: 'Check a list of emails: syntax, MX records, disposable, role and typo
+      (gmial.com). No SMTP pings. Paid: $0.002 per unique email on your Apify account.'
+    zh_Hans: 检查邮箱列表：语法、MX 记录、一次性邮箱、角色邮箱和拼写错误。不做 SMTP 探测。
+    pt_BR: 'Verifica uma lista de e-mails: sintaxe, MX, descartáveis, de função e
+      erros de digitação. Sem SMTP.'
+    ja_JP: メールリストを検証：構文、MX、使い捨て、ロール、タイプミス。SMTP接続はしません。
+  llm: Verify up to 1000 email addresses. Returns status valid/risky/invalid/unknown
+    with a reason and didYouMean typo fixes. Does not send email.
+parameters:
+- name: emails
+  type: string
+  required: true
+  form: llm
+  label:
+    en_US: Emails
+    zh_Hans: 邮箱
+    pt_BR: E-mails
+    ja_JP: メール
+  human_description:
+    en_US: Emails one per line
+    zh_Hans: 每行一个邮箱
+    pt_BR: Um por linha
+    ja_JP: 1行に1件
+  llm_description: Email addresses, one per line or comma separated. Max 1000.
+- name: max_cost_usd
+  type: number
+  required: false
+  default: 0.5
+  form: form
+  label:
+    en_US: Max cost per call (USD)
+    zh_Hans: 每次调用最高费用（美元）
+    pt_BR: Custo máximo por chamada (USD)
+    ja_JP: 1回あたりの上限費用（USD）
+  human_description:
+    en_US: Hard spending cap for this run on your Apify account (0.01 to 5).
+    zh_Hans: 本次运行在您 Apify 账户上的费用上限（0.01–5）。
+    pt_BR: Limite de gasto desta execução na sua conta Apify (0,01 a 5).
+    ja_JP: このApify実行の上限費用（0.01〜5）。
+extra:
+  python:
+    source: tools/verify_emails.py

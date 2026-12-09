@@ -1,0 +1,47 @@
+identity:
+  author: tidybytetools
+  name: tidybytetools
+  label:
+    en_US: Tidy Byte Tools
+    zh_Hans: Tidy Byte Tools
+    pt_BR: Tidy Byte Tools
+    ja_JP: Tidy Byte Tools
+  description:
+    en_US: Paid data cleanup Actors on Apify. Uses your own Apify token; runs are
+      billed to your Apify account with a cost cap on every call.
+    zh_Hans: Apify 上的付费数据清理 Actors。使用您自己的 Apify 令牌，费用记在您的账户上，每次调用都有费用上限。
+    pt_BR: Actors pagos de limpeza de dados na Apify. Usa o seu próprio token; cada
+      chamada tem limite de custo.
+    ja_JP: Apify上の有料データ整理Actor。ご自身のApifyトークンを使い、各呼び出しに上限費用があります。
+  icon: icon.png
+  tags:
+  - productivity
+  - utilities
+credentials_for_provider:
+  apify_api_token:
+    type: secret-input
+    required: true
+    label:
+      en_US: Apify API token
+      zh_Hans: Apify API 令牌
+      pt_BR: Token da API Apify
+      ja_JP: Apify APIトークン
+    placeholder:
+      en_US: Paste your own Apify API token
+    help:
+      en_US: Create one in Apify Console > Settings > API & Integrations. Apify's
+        free plan includes monthly usage credit. The plugin never uses a shared token.
+      zh_Hans: 在 Apify 控制台 Settings > API & Integrations 创建。Apify 免费套餐每月包含使用额度。
+      pt_BR: Crie em Apify Console > Settings > API & Integrations. O plano grátis
+        da Apify inclui crédito mensal.
+      ja_JP: Apify Console > Settings > API & Integrations で作成。Apifyの無料プランには毎月の利用クレジットがあります。
+    url: https://console.apify.com/settings/integrations
+tools:
+- tools/verify_emails.yaml
+- tools/pdf_tables.yaml
+- tools/doc_to_markdown.yaml
+- tools/chunk_markdown.yaml
+- tools/repair_json.yaml
+extra:
+  python:
+    source: provider/tidybytetools.py
